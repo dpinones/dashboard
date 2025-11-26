@@ -16,20 +16,6 @@ const FortgateLogo: React.FC = () => (
   />
 );
 
-// Stellar Badge Component - Powered by badge
-const StellarBadge: React.FC = () => (
-  <div style={{
-    display: 'flex',
-    alignItems: 'center',
-    gap: '4px',
-    fontSize: '11px',
-    color: 'var(--custom-text-secondary)',
-    marginLeft: '8px'
-  }}>
-    {/* <span style={{ fontWeight: 500 }}>Stellar</span> */}
-  </div>
-);
-
 const Sidebar: React.FC = () => {
   const location = useLocation();
 
