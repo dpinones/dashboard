@@ -36,7 +36,7 @@ impl AbstractContract {
         let protocol_id = String::from_str(&env, "blend_protocol");
     
         // The hardcoded address of the checker contract
-        let checker_address = Address::from_str(&env, "CDR77FU73UHXJMAVIUSEA2OI6T4R5XYA7BZTILRBKMIJOAUR3CVM7NIT");
+        let checker_address = Address::from_str(&env, "CBJYKZ5RUYHJVCDSJHQOX4G3P6B3ACR2FNIBXCYQKLEKWUETHRF4ZOXO");
         
         // Create a client to interface with the checker contract
         let checker_client = CheckerContractClient::new(&env, &checker_address);
@@ -50,7 +50,7 @@ impl AbstractContract {
         }
         
         // If validation passes, call the Blend contract
-        let blend_address = Address::from_str(&env, "CDDG7DLOWSHRYQ2HWGZEZ4UTR7LPTKFFHN3QUCSZEXOWOPARMONX6T65");
+        let blend_address = Address::from_str(&env, "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF");
         let blend_client = BlendContractClient::new(&env, &blend_address);
         
         // Call submit on the Blend contract with correct parameter order
@@ -62,7 +62,7 @@ impl AbstractContract {
     /// Simple check function that only validates (backwards compatibility)
     pub fn check(env: Env, protocol_id: String, user: Address, amount: i128) -> (bool, u32) {
         // The hardcoded address of the checker contract
-        let checker_address = Address::from_str(&env, "CDR77FU73UHXJMAVIUSEA2OI6T4R5XYA7BZTILRBKMIJOAUR3CVM7NIT");
+        let checker_address = Address::from_str(&env, "CBJYKZ5RUYHJVCDSJHQOX4G3P6B3ACR2FNIBXCYQKLEKWUETHRF4ZOXO");
         
         // Create a client to interface with the checker contract
         let checker_client = CheckerContractClient::new(&env, &checker_address);

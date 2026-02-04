@@ -10,14 +10,14 @@ if (typeof window !== 'undefined') {
 export const networks = {
     standalone: {
         networkPassphrase: "Standalone Network ; February 2017",
-        contractId: "CBEZKZKYVDNQ6QPNKAK2NHRXDPC5JYSCKARFXHAUAMHHZJU7VSROJ2Y7",
+        contractId: "CBYJIRDQAKEMCTKJXEADN37RXW5K67UBXFQ6VSW4HJNIYOZXYB7ONPXP",
     }
 };
 export class Client extends ContractClient {
     options;
     static async deploy(
-    /** Options for initializing a Client as well as for calling a method, with extras specific to deploying. */
-    options) {
+        /** Options for initializing a Client as well as for calling a method, with extras specific to deploying. */
+        options) {
         return ContractClient.deploy(null, options);
     }
     constructor(options) {

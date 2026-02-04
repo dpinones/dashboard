@@ -7,7 +7,7 @@ export * as rpc from '@stellar/stellar-sdk/rpc';
 export declare const networks: {
     readonly standalone: {
         readonly networkPassphrase: "Standalone Network ; February 2017";
-        readonly contractId: "CDR77FU73UHXJMAVIUSEA2OI6T4R5XYA7BZTILRBKMIJOAUR3CVM7NIT";
+        readonly contractId: "CBJYKZ5RUYHJVCDSJHQOX4G3P6B3ACR2FNIBXCYQKLEKWUETHRF4ZOXO";
     };
 };
 export interface Client {
@@ -281,15 +281,15 @@ export interface Client {
 export declare class Client extends ContractClient {
     readonly options: ContractClientOptions;
     static deploy<T = Client>(
-    /** Options for initializing a Client as well as for calling a method, with extras specific to deploying. */
-    options: MethodOptions & Omit<ContractClientOptions, "contractId"> & {
-        /** The hash of the Wasm blob, which must already be installed on-chain. */
-        wasmHash: Buffer | string;
-        /** Salt used to generate the contract's ID. Passed through to {@link Operation.createCustomContract}. Default: random. */
-        salt?: Buffer | Uint8Array;
-        /** The format used to decode `wasmHash`, if it's provided as a string. */
-        format?: "hex" | "base64";
-    }): Promise<AssembledTransaction<T>>;
+        /** Options for initializing a Client as well as for calling a method, with extras specific to deploying. */
+        options: MethodOptions & Omit<ContractClientOptions, "contractId"> & {
+            /** The hash of the Wasm blob, which must already be installed on-chain. */
+            wasmHash: Buffer | string;
+            /** Salt used to generate the contract's ID. Passed through to {@link Operation.createCustomContract}. Default: random. */
+            salt?: Buffer | Uint8Array;
+            /** The format used to decode `wasmHash`, if it's provided as a string. */
+            format?: "hex" | "base64";
+        }): Promise<AssembledTransaction<T>>;
     constructor(options: ContractClientOptions);
     readonly fromJSON: {
         initialize: (json: string) => AssembledTransaction<null>;

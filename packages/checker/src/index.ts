@@ -34,7 +34,7 @@ if (typeof window !== 'undefined') {
 export const networks = {
   standalone: {
     networkPassphrase: "Test SDF Network ; September 2015",
-    contractId: "CDR77FU73UHXJMAVIUSEA2OI6T4R5XYA7BZTILRBKMIJOAUR3CVM7NIT",
+    contractId: "CBJYKZ5RUYHJVCDSJHQOX4G3P6B3ACR2FNIBXCYQKLEKWUETHRF4ZOXO",
   }
 } as const
 
@@ -63,7 +63,7 @@ export interface Client {
   /**
    * Construct and simulate a is_valid transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
    */
-  is_valid: ({protocol_id, user, amount}: {protocol_id: string, user: string, amount: i128}, options?: {
+  is_valid: ({ protocol_id, user, amount }: { protocol_id: string, user: string, amount: i128 }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -83,7 +83,7 @@ export interface Client {
   /**
    * Construct and simulate a add_to_blacklist transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
    */
-  add_to_blacklist: ({user}: {user: string}, options?: {
+  add_to_blacklist: ({ user }: { user: string }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -103,7 +103,7 @@ export interface Client {
   /**
    * Construct and simulate a remove_from_blacklist transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
    */
-  remove_from_blacklist: ({user}: {user: string}, options?: {
+  remove_from_blacklist: ({ user }: { user: string }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -123,7 +123,7 @@ export interface Client {
   /**
    * Construct and simulate a create_max_amount_policy transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
    */
-  create_max_amount_policy: ({protocol_id, max_amount}: {protocol_id: string, max_amount: i128}, options?: {
+  create_max_amount_policy: ({ protocol_id, max_amount }: { protocol_id: string, max_amount: i128 }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -143,7 +143,7 @@ export interface Client {
   /**
    * Construct and simulate a create_min_amount_policy transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
    */
-  create_min_amount_policy: ({protocol_id, min_amount}: {protocol_id: string, min_amount: i128}, options?: {
+  create_min_amount_policy: ({ protocol_id, min_amount }: { protocol_id: string, min_amount: i128 }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -163,7 +163,7 @@ export interface Client {
   /**
    * Construct and simulate a enable_max_amount_policy transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
    */
-  enable_max_amount_policy: ({protocol_id}: {protocol_id: string}, options?: {
+  enable_max_amount_policy: ({ protocol_id }: { protocol_id: string }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -183,7 +183,7 @@ export interface Client {
   /**
    * Construct and simulate a disable_max_amount_policy transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
    */
-  disable_max_amount_policy: ({protocol_id}: {protocol_id: string}, options?: {
+  disable_max_amount_policy: ({ protocol_id }: { protocol_id: string }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -203,7 +203,7 @@ export interface Client {
   /**
    * Construct and simulate a enable_min_amount_policy transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
    */
-  enable_min_amount_policy: ({protocol_id}: {protocol_id: string}, options?: {
+  enable_min_amount_policy: ({ protocol_id }: { protocol_id: string }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -223,7 +223,7 @@ export interface Client {
   /**
    * Construct and simulate a disable_min_amount_policy transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
    */
-  disable_min_amount_policy: ({protocol_id}: {protocol_id: string}, options?: {
+  disable_min_amount_policy: ({ protocol_id }: { protocol_id: string }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -263,7 +263,7 @@ export interface Client {
   /**
    * Construct and simulate a is_blacklisted transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
    */
-  is_blacklisted: ({user}: {user: string}, options?: {
+  is_blacklisted: ({ user }: { user: string }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -283,7 +283,7 @@ export interface Client {
   /**
    * Construct and simulate a get_max_amount_policy transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
    */
-  get_max_amount_policy: ({protocol_id}: {protocol_id: string}, options?: {
+  get_max_amount_policy: ({ protocol_id }: { protocol_id: string }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -303,7 +303,7 @@ export interface Client {
   /**
    * Construct and simulate a get_min_amount_policy transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
    */
-  get_min_amount_policy: ({protocol_id}: {protocol_id: string}, options?: {
+  get_min_amount_policy: ({ protocol_id }: { protocol_id: string }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -338,7 +338,7 @@ export class Client extends ContractClient {
   }
   constructor(public readonly options: ContractClientOptions) {
     super(
-      new ContractSpec([ "AAAAAAAAAAAAAAAKaW5pdGlhbGl6ZQAAAAAAAAAAAAA=",
+      new ContractSpec(["AAAAAAAAAAAAAAAKaW5pdGlhbGl6ZQAAAAAAAAAAAAA=",
         "AAAAAAAAAAAAAAAIaXNfdmFsaWQAAAADAAAAAAAAAAtwcm90b2NvbF9pZAAAAAAQAAAAAAAAAAR1c2VyAAAAEwAAAAAAAAAGYW1vdW50AAAAAAALAAAAAQAAA+0AAAACAAAAAQAAAAQ=",
         "AAAAAAAAAAAAAAAQYWRkX3RvX2JsYWNrbGlzdAAAAAEAAAAAAAAABHVzZXIAAAATAAAAAA==",
         "AAAAAAAAAAAAAAAVcmVtb3ZlX2Zyb21fYmxhY2tsaXN0AAAAAAAAAQAAAAAAAAAEdXNlcgAAABMAAAAA",
@@ -351,24 +351,24 @@ export class Client extends ContractClient {
         "AAAAAAAAAAAAAAANZ2V0X2JsYWNrbGlzdAAAAAAAAAAAAAABAAAD6gAAABM=",
         "AAAAAAAAAAAAAAAOaXNfYmxhY2tsaXN0ZWQAAAAAAAEAAAAAAAAABHVzZXIAAAATAAAAAQAAAAE=",
         "AAAAAAAAAAAAAAAVZ2V0X21heF9hbW91bnRfcG9saWN5AAAAAAAAAQAAAAAAAAALcHJvdG9jb2xfaWQAAAAAEAAAAAEAAAPoAAAD7QAAAAIAAAALAAAAAQ==",
-        "AAAAAAAAAAAAAAAVZ2V0X21pbl9hbW91bnRfcG9saWN5AAAAAAAAAQAAAAAAAAALcHJvdG9jb2xfaWQAAAAAEAAAAAEAAAPoAAAD7QAAAAIAAAALAAAAAQ==" ]),
+        "AAAAAAAAAAAAAAAVZ2V0X21pbl9hbW91bnRfcG9saWN5AAAAAAAAAQAAAAAAAAALcHJvdG9jb2xfaWQAAAAAEAAAAAEAAAPoAAAD7QAAAAIAAAALAAAAAQ=="]),
       options
     )
   }
   public readonly fromJSON = {
     initialize: this.txFromJSON<null>,
-        is_valid: this.txFromJSON<readonly [boolean, u32]>,
-        add_to_blacklist: this.txFromJSON<null>,
-        remove_from_blacklist: this.txFromJSON<null>,
-        create_max_amount_policy: this.txFromJSON<null>,
-        create_min_amount_policy: this.txFromJSON<null>,
-        enable_max_amount_policy: this.txFromJSON<null>,
-        disable_max_amount_policy: this.txFromJSON<null>,
-        enable_min_amount_policy: this.txFromJSON<null>,
-        disable_min_amount_policy: this.txFromJSON<null>,
-        get_blacklist: this.txFromJSON<Array<string>>,
-        is_blacklisted: this.txFromJSON<boolean>,
-        get_max_amount_policy: this.txFromJSON<Option<readonly [i128, boolean]>>,
-        get_min_amount_policy: this.txFromJSON<Option<readonly [i128, boolean]>>
+    is_valid: this.txFromJSON<readonly [boolean, u32]>,
+    add_to_blacklist: this.txFromJSON<null>,
+    remove_from_blacklist: this.txFromJSON<null>,
+    create_max_amount_policy: this.txFromJSON<null>,
+    create_min_amount_policy: this.txFromJSON<null>,
+    enable_max_amount_policy: this.txFromJSON<null>,
+    disable_max_amount_policy: this.txFromJSON<null>,
+    enable_min_amount_policy: this.txFromJSON<null>,
+    disable_min_amount_policy: this.txFromJSON<null>,
+    get_blacklist: this.txFromJSON<Array<string>>,
+    is_blacklisted: this.txFromJSON<boolean>,
+    get_max_amount_policy: this.txFromJSON<Option<readonly [i128, boolean]>>,
+    get_min_amount_policy: this.txFromJSON<Option<readonly [i128, boolean]>>
   }
 }

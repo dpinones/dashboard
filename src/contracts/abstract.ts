@@ -3,7 +3,7 @@ import { rpcUrl } from './util';
 
 export default new Client.Client({
   networkPassphrase: 'Test SDF Network ; September 2015',
-  contractId: 'CBEZKZKYVDNQ6QPNKAK2NHRXDPC5JYSCKARFXHAUAMHHZJU7VSROJ2Y7',
+  contractId: 'CBYJIRDQAKEMCTKJXEADN37RXW5K67UBXFQ6VSW4HJNIYOZXYB7ONPXP',
   rpcUrl,
   publicKey: undefined,
 });

@@ -34,7 +34,7 @@ if (typeof window !== 'undefined') {
 export const networks = {
   standalone: {
     networkPassphrase: "Test SDF Network ; September 2015",
-    contractId: "CBEZKZKYVDNQ6QPNKAK2NHRXDPC5JYSCKARFXHAUAMHHZJU7VSROJ2Y7",
+    contractId: "CBYJIRDQAKEMCTKJXEADN37RXW5K67UBXFQ6VSW4HJNIYOZXYB7ONPXP",
   }
 } as const
 
@@ -61,7 +61,7 @@ export interface Positions {
 /**
  * Result type for check_and_submit function
  */
-export type CheckResult = {tag: "Success", values: readonly [Positions]} | {tag: "ValidationFailed", values: readonly [u32]};
+export type CheckResult = { tag: "Success", values: readonly [Positions] } | { tag: "ValidationFailed", values: readonly [u32] };
 
 export interface Client {
   /**
@@ -69,7 +69,7 @@ export interface Client {
    * Check function that validates user and amount, and if valid, submits to Blend
    * Returns CheckResult::Success(Positions) if successful, or CheckResult::ValidationFailed(error_code) if validation fails
    */
-  submit: ({from, spender, to, requests}: {from: string, spender: string, to: string, requests: Array<Request>}, options?: {
+  submit: ({ from, spender, to, requests }: { from: string, spender: string, to: string, requests: Array<Request> }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -90,7 +90,7 @@ export interface Client {
    * Construct and simulate a check transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
    * Simple check function that only validates (backwards compatibility)
    */
-  check: ({protocol_id, user, amount}: {protocol_id: string, user: string, amount: i128}, options?: {
+  check: ({ protocol_id, user, amount }: { protocol_id: string, user: string, amount: i128 }, options?: {
     /**
      * The fee to pay for the transaction. Default: BASE_FEE
      */
@@ -125,16 +125,16 @@ export class Client extends ContractClient {
   }
   constructor(public readonly options: ContractClientOptions) {
     super(
-      new ContractSpec([ "AAAAAQAAACFSZXF1ZXN0IHR5cGUgZm9yIEJsZW5kIG9wZXJhdGlvbnMAAAAAAAAAAAAAB1JlcXVlc3QAAAAAAwAAAAAAAAAHYWRkcmVzcwAAAAATAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAAAAAADHJlcXVlc3RfdHlwZQAAAAQ=",
+      new ContractSpec(["AAAAAQAAACFSZXF1ZXN0IHR5cGUgZm9yIEJsZW5kIG9wZXJhdGlvbnMAAAAAAAAAAAAAB1JlcXVlc3QAAAAAAwAAAAAAAAAHYWRkcmVzcwAAAAATAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAAAAAADHJlcXVlc3RfdHlwZQAAAAQ=",
         "AAAAAQAAACBQb3NpdGlvbnMgdHlwZSByZXR1cm5lZCBieSBCbGVuZAAAAAAAAAAJUG9zaXRpb25zAAAAAAAAAwAAAAAAAAAKY29sbGF0ZXJhbAAAAAAD7AAAAAQAAAALAAAAAAAAAAtsaWFiaWxpdGllcwAAAAPsAAAABAAAAAsAAAAAAAAABnN1cHBseQAAAAAD7AAAAAQAAAAL",
         "AAAAAgAAAClSZXN1bHQgdHlwZSBmb3IgY2hlY2tfYW5kX3N1Ym1pdCBmdW5jdGlvbgAAAAAAAAAAAAALQ2hlY2tSZXN1bHQAAAAAAgAAAAEAAAAAAAAAB1N1Y2Nlc3MAAAAAAQAAB9AAAAAJUG9zaXRpb25zAAAAAAAAAQAAAAAAAAAQVmFsaWRhdGlvbkZhaWxlZAAAAAEAAAAE",
         "AAAAAAAAAMVDaGVjayBmdW5jdGlvbiB0aGF0IHZhbGlkYXRlcyB1c2VyIGFuZCBhbW91bnQsIGFuZCBpZiB2YWxpZCwgc3VibWl0cyB0byBCbGVuZApSZXR1cm5zIENoZWNrUmVzdWx0OjpTdWNjZXNzKFBvc2l0aW9ucykgaWYgc3VjY2Vzc2Z1bCwgb3IgQ2hlY2tSZXN1bHQ6OlZhbGlkYXRpb25GYWlsZWQoZXJyb3JfY29kZSkgaWYgdmFsaWRhdGlvbiBmYWlscwAAAAAAAAZzdWJtaXQAAAAAAAQAAAAAAAAABGZyb20AAAATAAAAAAAAAAdzcGVuZGVyAAAAABMAAAAAAAAAAnRvAAAAAAATAAAAAAAAAAhyZXF1ZXN0cwAAA+oAAAfQAAAAB1JlcXVlc3QAAAAAAQAAB9AAAAALQ2hlY2tSZXN1bHQA",
-        "AAAAAAAAAENTaW1wbGUgY2hlY2sgZnVuY3Rpb24gdGhhdCBvbmx5IHZhbGlkYXRlcyAoYmFja3dhcmRzIGNvbXBhdGliaWxpdHkpAAAAAAVjaGVjawAAAAAAAAMAAAAAAAAAC3Byb3RvY29sX2lkAAAAABAAAAAAAAAABHVzZXIAAAATAAAAAAAAAAZhbW91bnQAAAAAAAsAAAABAAAD7QAAAAIAAAABAAAABA==" ]),
+        "AAAAAAAAAENTaW1wbGUgY2hlY2sgZnVuY3Rpb24gdGhhdCBvbmx5IHZhbGlkYXRlcyAoYmFja3dhcmRzIGNvbXBhdGliaWxpdHkpAAAAAAVjaGVjawAAAAAAAAMAAAAAAAAAC3Byb3RvY29sX2lkAAAAABAAAAAAAAAABHVzZXIAAAATAAAAAAAAAAZhbW91bnQAAAAAAAsAAAABAAAD7QAAAAIAAAABAAAABA=="]),
       options
     )
   }
   public readonly fromJSON = {
     submit: this.txFromJSON<CheckResult>,
-        check: this.txFromJSON<readonly [boolean, u32]>
+    check: this.txFromJSON<readonly [boolean, u32]>
   }
 }
